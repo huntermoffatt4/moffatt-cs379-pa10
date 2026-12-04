@@ -1,0 +1,41 @@
+# PA 1: The USILang Grammar
+#
+# Write your complete BNF specification below. See the assignment,
+# Part B, for the full requirements.
+#
+# Format reference:
+#   <nonterminal> ::= <other_nonterminal> "literal" TERMINAL_CATEGORY | epsilon
+# - Nonterminals go in angle brackets: <program>
+# - Literal tokens go in quotes: "+" "(" "let"  -- either "let" (quoted) or
+#   the bare word LET works for the keyword; the harness matches a literal
+#   against both the token's type and its exact text.
+# - Lexical terminal categories (matched by type, not exact text) are bare
+#   uppercase words: NUMBER  IDENT
+# - Alternatives are separated by |
+# - An empty alternative is written as the word: epsilon
+# - IMPORTANT: do not write left-recursive rules like <expr> ::= <expr> "+" <term>
+#   -- see Part A, Question 1/2 for why, and use a right-recursive "tail"
+#   helper nonterminal instead (not required to be named any particular
+#   thing, and not one of the 7 nonterminals validate_bnf.py checks for
+#   by name -- but you'll need at least one to avoid left recursion).
+
+# A program accepts statements until none are left
+<program> ::= <statement> <program> | epsilon
+# A statement can be an assignment or a declaration
+<statement> ::= <declaration> | <assignment>
+# Declaratrion introduces a variable
+# Let the identifier (i.e. x) equal the expression (i.e. 5, 5 + 2)
+<declaration> ::= "let" IDENT "=" <expr> ";"
+# Assignment changes an existing variable
+# Identifier (i.e. x) equals the expression (i.e. 5, 5 + 2)
+<assignment> ::= IDENT "=" <expr> ";"
+# Becomes a term plus another term or a term minus another term
+<expr> ::= <term> <expr_tail>
+<expr_tail> ::= "+" <term> <expr_tail> | "-" <term> <expr_tail> | epsilon
+# Becomes a factor times a factor or a factor divided by a factor
+<term> ::= <factor> <term_tail>
+<term_tail> ::= "*" <factor> <term_tail> | "/" <factor> <term_tail> | epsilon
+# A factor can be a number (i.e 5, 8), identifier (i.e. x), 
+# negative factor (that way if x = 5 + 2; then -x = -(5 + 2) = -5 - 2 = -7),
+# or an expression in parenthesis
+<factor> ::= NUMBER | IDENT | "-" <factor> | "(" <expr> ")"
