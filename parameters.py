@@ -92,6 +92,13 @@ def bind_parameters(param_specs: List[Tuple[str, str]], arg_nodes: list, caller_
     delayed write-back later -- store it whichever way you like (e.g.
     an attribute on callee_record such as callee_record.pending_writeback).
     """
+    # Checks that the correct number of arguments were provided
+    if len(param_specs) != len(arg_nodes):
+        raise TypeError(
+            f"Expected {len(param_specs)} arguments, "
+            f"received {len(arg_nodes)}"
+        )
+    
     # List to store info about parameters that need to be copied back to the caller
     # Used for pass-by-value-result
     callee_record.pending_writeback = []
@@ -153,6 +160,13 @@ class Closure:
         values, wrapped in a Cell), then evaluate declaration.body in
         that new environment and return the result.
         """
+        # Checks that the correct number of arguments were provided
+        if len(self.declaration.params) != len(args):
+            raise TypeError(
+                f"Expected {len(self.declaration.params)} arguments, "
+                f"received {len(args)}"
+            )
+        
         # Creates a new environment with static link
         env = Environment(self.defining_env)
 
