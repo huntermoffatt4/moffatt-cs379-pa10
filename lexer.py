@@ -42,6 +42,14 @@ _MASTER_RE = re.compile(
     r"(?P<NUMBER>[0-9]+)"
     # Identifier rules; must begin with a letter or _, then can contain numbers
     r"|(?P<IDENT>[a-zA-Z_][a-zA-Z0-9_]*)"
+    # Compound addition assignment
+    r"|(?P<PLUS_ASSIGN>\+=)"
+    # Compound subtraction assignment
+    r"|(?P<MINUS_ASSIGN>-=)"
+    # Compound multiplication assignment
+    r"|(?P<STAR_ASSIGN>\*=)"
+    # Compound division assignment
+    r"|(?P<SLASH_ASSIGN>/=)"
     # Four math operators
     # Addition
     r"|(?P<PLUS>\+)"

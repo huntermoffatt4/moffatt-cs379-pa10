@@ -27,8 +27,9 @@
 # Let the identifier (i.e. x) equal the expression (i.e. 5, 5 + 2)
 <declaration> ::= "let" IDENT "=" <expr> ";"
 # Assignment changes an existing variable
-# Identifier (i.e. x) equals the expression (i.e. 5, 5 + 2)
-<assignment> ::= IDENT "=" <expr> ";"
+# Supports regular and compound assignment operators
+<assignment> ::= IDENT <assignment_op> <expr> ";"
+<assignment_op> ::= "=" | "+=" | "-=" | "*=" | "/="
 # Becomes a term plus another term or a term minus another term
 <expr> ::= <term> <expr_tail>
 <expr_tail> ::= "+" <term> <expr_tail> | "-" <term> <expr_tail> | epsilon
