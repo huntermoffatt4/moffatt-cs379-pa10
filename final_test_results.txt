@@ -1,0 +1,76 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261205173300
+Username: ZENBOOK_15\monte
+RunAs User: ZENBOOK_15\monte
+Configuration Name: 
+Machine: ZENBOOK_15 (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -noexit -command try { . "c:\Users\monte\AppData\Local\Programs\Microsoft VS Code\661626d0e7\resources\app\out\vs\workbench\contrib\terminal\common\scripts\shellIntegration.ps1" } catch {}
+Process ID: 2124
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcript started, output file is final_test_results.txt
+PS C:\Users\monte\Documents\CS379\USILang-verification> git rev-parse HEAD
+
+PS C:\Users\monte\Documents\CS379\USILang-verification> python --version
+
+PS C:\Users\monte\Documents\CS379\USILang-verification> python validate_bnf.py usilang.bnf
+
+PS C:\Users\monte\Documents\CS379\USILang-verification> python test_lexer.py
+
+PS C:\Users\monte\Documents\CS379\USILang-verification> python test_parser.py
+
+PS C:\Users\monte\Documents\CS379\USILang-verification> python test_symtable.py
+
+PS C:\Users\monte\Documents\CS379\USILang-verification> python test_scope_resolver.py
+
+PS C:\Users\monte\Documents\CS379\USILang-verification> python test_frames.py
+
+PS C:\Users\monte\Documents\CS379\USILang-verification> python test_parameters.py
+
+PS C:\Users\monte\Documents\CS379\USILang-verification> python test_dispatcher.py
+
+PS C:\Users\monte\Documents\CS379\USILang-verification> python test_gc.py
+
+PS C:\Users\monte\Documents\CS379\USILang-verification> python test_channels.py
+
+PS C:\Users\monte\Documents\CS379\USILang-verification> python test_extended_parser.py
+
+PS C:\Users\monte\Documents\CS379\USILang-verification> python test_negative_cases.py
+
+PS C:\Users\monte\Documents\CS379\USILang-verification> python run_event.py examples/event.txt
+
+PS C:\Users\monte\Documents\CS379\USILang-verification> python run_event.py examples/event_five.txt
+
+PS C:\Users\monte\Documents\CS379\USILang-verification> python run_event.py examples/compound_assignment.txt
+
+PS C:\Users\monte\Documents\CS379\USILang-verification> python run_event.py examples/bad_token.txt
+
+PS C:\Users\monte\Documents\CS379\USILang-verification> $LASTEXITCODE
+1
+PS C:\Users\monte\Documents\CS379\USILang-verification> python run_event.py examples/bad_syntax.txt
+
+PS C:\Users\monte\Documents\CS379\USILang-verification> $LASTEXITCODE
+1
+PS C:\Users\monte\Documents\CS379\USILang-verification> python run_event.py examples/bad_name.txt
+
+PS C:\Users\monte\Documents\CS379\USILang-verification> $LASTEXITCODE
+1
+PS C:\Users\monte\Documents\CS379\USILang-verification> python run_event.py examples/zero_divide.txt
+
+PS C:\Users\monte\Documents\CS379\USILang-verification> $LASTEXITCODE
+1
+PS C:\Users\monte\Documents\CS379\USILang-verification> python benchmark.py
+
+PS C:\Users\monte\Documents\CS379\USILang-verification> Stop-Transcript
+**********************
+Windows PowerShell transcript end
+End time: 20261205173654
+**********************
