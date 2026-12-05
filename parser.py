@@ -148,10 +148,26 @@ def parse_declaration(state: _ParserState) -> Declaration:
 def parse_assignment(state: _ParserState) -> Assignment:
     # Requires next token to be an identifier and stores it
     name_tok = state.expect("IDENT")
-    # Requires next token to be an assignment and consumes it
-    state.expect("ASSIGN")
+    # Checks for a regular or compound assignment operator
+    op_tok = state.peek()
+
+    if op_tok.type not in ("ASSIGN", "PLUS_ASSIGN", "MINUS_ASSIGN",
+        "STAR_ASSIGN", "SLASH_ASSIGN"):
+        raise ParseError(
+            f"Line {op_tok.line}: expected assignment operator, "
+            f"found {op_tok.type} ({op_tok.lexeme!r})."
+        )
+    
+    # Consumes assignment operator
+    op_tok = state.advance()
     # Parses everything on the right side of the assignment
     expr = parse_expr(state)
+
+    # Converts compound assignment into binary operation
+    if op_tok.type != "ASSIGN":
+        expr = BinOp(op_tok.lexeme[0], Variable(name_tok.lexeme, name_tok.line),
+            expr, op_tok.line)
+
     # Requires next token to be a semicolon and consumes it
     state.expect("SEMI")
     # Builds the declaration AST node

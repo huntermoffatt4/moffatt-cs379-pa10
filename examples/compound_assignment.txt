@@ -1,0 +1,5 @@
+let attendees = 10;
+attendees += 5;
+attendees -= 3;
+attendees *= 4;
+attendees /= 2;
