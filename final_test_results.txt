@@ -1,76 +1,450 @@
-﻿**********************
-Windows PowerShell transcript start
-Start time: 20261205173300
-Username: ZENBOOK_15\monte
-RunAs User: ZENBOOK_15\monte
-Configuration Name: 
-Machine: ZENBOOK_15 (Microsoft Windows NT 10.0.26300.0)
-Host Application: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -noexit -command try { . "c:\Users\monte\AppData\Local\Programs\Microsoft VS Code\661626d0e7\resources\app\out\vs\workbench\contrib\terminal\common\scripts\shellIntegration.ps1" } catch {}
-Process ID: 2124
-PSVersion: 5.1.26100.9818
-PSEdition: Desktop
-PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
-BuildVersion: 10.0.26100.9818
-CLRVersion: 4.0.30319.42000
-WSManStackVersion: 3.0
-PSRemotingProtocolVersion: 2.3
-SerializationVersion: 1.1.0.1
-**********************
-Transcript started, output file is final_test_results.txt
-PS C:\Users\monte\Documents\CS379\USILang-verification> git rev-parse HEAD
+USILang Final Verification
 
-PS C:\Users\monte\Documents\CS379\USILang-verification> python --version
+> git rev-parse HEAD
+480e7e7402563f7dafa27d4eadb320fa6d8d2f64
+Exit status: 0
 
-PS C:\Users\monte\Documents\CS379\USILang-verification> python validate_bnf.py usilang.bnf
+> python --version
+Python 3.13.15
+Exit status: 0
 
-PS C:\Users\monte\Documents\CS379\USILang-verification> python test_lexer.py
+> python validate_bnf.py usilang.bnf
+Checking required structure...
 
-PS C:\Users\monte\Documents\CS379\USILang-verification> python test_parser.py
+  [PASS] <declaration> is defined
+  [PASS] <factor> is defined
+  [PASS] <assignment> is defined
+  [PASS] <program> is defined
+  [PASS] <term> is defined
+  [PASS] <statement> is defined
+  [PASS] <expr> is defined
+  [PASS] <program> is reachable from <program>
+  [PASS] <statement> is reachable from <program>
+  [PASS] <declaration> is reachable from <program>
+  [PASS] <assignment> is reachable from <program>
+  [PASS] <assignment_op> is reachable from <program>
+  [PASS] <expr> is reachable from <program>
+  [PASS] <expr_tail> is reachable from <program>
+  [PASS] <term> is reachable from <program>
+  [PASS] <term_tail> is reachable from <program>
+  [PASS] <factor> is reachable from <program>
 
-PS C:\Users\monte\Documents\CS379\USILang-verification> python test_symtable.py
+Building a reference parser from your grammar and testing valid programs...
 
-PS C:\Users\monte\Documents\CS379\USILang-verification> python test_scope_resolver.py
+  [PASS] accepts valid snippet: 'let x = 5;'
+  [PASS] accepts valid snippet: 'let y = x + 1;\nx = y * 2;'
+  [PASS] accepts valid snippet: 'let x = ((((1))));'
+  [PASS] accepts valid snippet: 'let a = 1;\nlet b = 2;\na = a + b * 3;'
+  [PASS] accepts valid snippet: 'let z = (1 + 2) * (3 - 4) / 5;'
+  [PASS] accepts valid snippet: 'let letter = 3;'
 
-PS C:\Users\monte\Documents\CS379\USILang-verification> python test_frames.py
+Testing invalid programs are correctly rejected...
 
-PS C:\Users\monte\Documents\CS379\USILang-verification> python test_parameters.py
+  [PASS] rejects invalid snippet: 'let = 5;'
+  [PASS] rejects invalid snippet: 'x 5;'
+  [PASS] rejects invalid snippet: 'let x = 5'
+  [PASS] rejects invalid snippet: 'let x = ;'
+  [PASS] rejects invalid snippet: 'x = (1 + 2;'
+  [PASS] rejects invalid snippet: 'let 5 = x;'
 
-PS C:\Users\monte\Documents\CS379\USILang-verification> python test_dispatcher.py
+Enter your USI username (e.g. cwill): 
+============================================================
+  ALL CHECKS PASSED -- PA01
+  STUDENT: hpmoffatt
+  SUCCESS TOKEN (paste this into Blackboard):
+  Q1MzNzl8UEEwMXxocG1vZmZhdHR8UEFTU3xhYTQzOGNiYTZlYmIwMTJj
+============================================================
 
-PS C:\Users\monte\Documents\CS379\USILang-verification> python test_gc.py
+Exit status: 0
 
-PS C:\Users\monte\Documents\CS379\USILang-verification> python test_channels.py
+> python test_lexer.py
+Testing tokenize() against fixed snippets...
 
-PS C:\Users\monte\Documents\CS379\USILang-verification> python test_extended_parser.py
+  [PASS] tokenize('let x = 12 + y3;') matches expected token sequence
+  [PASS] tokenize('let letter = 1;') matches expected token sequence
+  [PASS] tokenize('let a = 1;\nlet b = 2;') matches expected token sequence
+  [PASS] tokenize('let x = 5; # a comment about x\nx = 6;') matches expected token sequence
+  [PASS] tokenize('(1 - 2) * 3 / 4;') matches expected token sequence
+  [PASS] tokenize('') matches expected token sequence
 
-PS C:\Users\monte\Documents\CS379\USILang-verification> python test_negative_cases.py
+Testing error handling...
 
-PS C:\Users\monte\Documents\CS379\USILang-verification> python run_event.py examples/event.txt
+  [PASS] tokenize() raises LexError mentioning the offending character and line
 
-PS C:\Users\monte\Documents\CS379\USILang-verification> python run_event.py examples/event_five.txt
+Enter your USI username (e.g. cwill): 
+============================================================
+  ALL CHECKS PASSED -- PA02
+  STUDENT: hpmoffatt
+  SUCCESS TOKEN (paste this into Blackboard):
+  Q1MzNzl8UEEwMnxocG1vZmZhdHR8UEFTU3w3ZGQ2YzY3NWY0ZjllNGYz
+============================================================
 
-PS C:\Users\monte\Documents\CS379\USILang-verification> python run_event.py examples/compound_assignment.txt
+Exit status: 0
 
-PS C:\Users\monte\Documents\CS379\USILang-verification> python run_event.py examples/bad_token.txt
+> python test_parser.py
+Testing valid programs against expected AST shapes...
 
-PS C:\Users\monte\Documents\CS379\USILang-verification> $LASTEXITCODE
-1
-PS C:\Users\monte\Documents\CS379\USILang-verification> python run_event.py examples/bad_syntax.txt
+  [PASS] 'x = 2 + 3 * 4;' parses with * nested deeper than + (correct precedence)
+  [PASS] '1 - 2 - 3' is left-associative: ((1 - 2) - 3)
+  [PASS] deeply nested parens collapse to the inner value
+  [PASS] multi-statement program produces 3 correctly-typed top-level statements
 
-PS C:\Users\monte\Documents\CS379\USILang-verification> $LASTEXITCODE
-1
-PS C:\Users\monte\Documents\CS379\USILang-verification> python run_event.py examples/bad_name.txt
+Testing invalid programs raise ParseError...
 
-PS C:\Users\monte\Documents\CS379\USILang-verification> $LASTEXITCODE
-1
-PS C:\Users\monte\Documents\CS379\USILang-verification> python run_event.py examples/zero_divide.txt
+  [PASS] '(2 + 3;' raises ParseError
+  [PASS] 'let = 5;' raises ParseError
+  [PASS] 'x 5;' raises ParseError
+  [PASS] 'let x = 5' raises ParseError
+  [PASS] 'let x = ;' raises ParseError
 
-PS C:\Users\monte\Documents\CS379\USILang-verification> $LASTEXITCODE
-1
-PS C:\Users\monte\Documents\CS379\USILang-verification> python benchmark.py
+Enter your USI username (e.g. cwill): 
+============================================================
+  ALL CHECKS PASSED -- PA03
+  STUDENT: hpmoffatt
+  SUCCESS TOKEN (paste this into Blackboard):
+  Q1MzNzl8UEEwM3xocG1vZmZhdHR8UEFTU3wwNmFiOTgxZjgwMzQyYzdm
+============================================================
 
-PS C:\Users\monte\Documents\CS379\USILang-verification> Stop-Transcript
-**********************
-Windows PowerShell transcript end
-End time: 20261205173654
-**********************
+Exit status: 0
+
+> python test_symtable.py
+Testing Environment directly...
+
+  [PASS] resolve() finds a name defined in the same scope
+  [PASS] duplicate-declaration error mentions both line 4 and the original line 1
+  [PASS] resolve() climbs to the parent scope when not found locally
+  [PASS] shadowing a parent-scope name in a child scope does not raise
+  [PASS] resolve() raises SemanticError for a totally undefined name
+
+Testing check_program on valid programs...
+
+  [PASS] valid program checks cleanly: 'let x = 5;'
+  [PASS] valid program checks cleanly: 'let x = 5;\nlet y = x + 1;\nx = y * 2;'
+  [PASS] valid program checks cleanly: 'let a = 1;\nlet b = a + 1;\nlet c = a + b;'
+
+Replaying the Part A, Question 2 trace...
+
+  [PASS] redeclaring x on line 4 raises SemanticError mentioning lines 4 and 1
+
+Testing semantic errors are caught (use-before-declare, undeclared assignment)...
+
+  [PASS] 'y = x + 1;' raises SemanticError
+  [PASS] 'let x = x;' raises SemanticError
+  [PASS] 'let x = 1;
+y = x + 1;' raises SemanticError
+
+Enter your USI username (e.g. cwill): 
+============================================================
+  ALL CHECKS PASSED -- PA04
+  STUDENT: hpmoffatt
+  SUCCESS TOKEN (paste this into Blackboard):
+  Q1MzNzl8UEEwNHxocG1vZmZhdHR8UEFTU3xmMDEwNzRmYmI0Y2FkYjNi
+============================================================
+
+Exit status: 0
+
+> python test_scope_resolver.py
+Testing mode validation...
+
+  [PASS] an invalid mode string raises ValueError
+
+Testing static mode (lexical chain only)...
+
+  [PASS] static mode finds a name in the current scope
+  [PASS] static mode climbs to the lexical parent
+  [PASS] static mode raises SemanticError for an unresolvable name
+
+Testing dynamic mode (call stack, most-recent-first)...
+
+  [PASS] dynamic mode checks the MOST RECENT caller (index -1) first
+  [PASS] dynamic mode falls back through older callers if the newest doesn't define it
+  [PASS] dynamic mode falls back to the global environment
+  [PASS] dynamic mode raises SemanticError for an unresolvable name
+
+Replaying the Part A, Question 2 classic divergence case...
+
+  [PASS] static mode resolves B's free 'x' to the GLOBAL declaration (line 1)
+  [PASS] dynamic mode resolves B's free 'x' to A's LOCAL declaration (line 2)
+  [PASS] static and dynamic modes genuinely diverge on the same inputs
+
+Enter your USI username (e.g. cwill): 
+============================================================
+  ALL CHECKS PASSED -- PA05
+  STUDENT: hpmoffatt
+  SUCCESS TOKEN (paste this into Blackboard):
+  Q1MzNzl8UEEwNXxocG1vZmZhdHR8UEFTU3wzYjhjNThlOTVjZDY5ZDNi
+============================================================
+
+Exit status: 0
+
+> python test_frames.py
+Running factorial(5) simulation...
+
+  [PASS] stack is empty after factorial(5) fully unwinds
+  [PASS] call stack reached exactly 5 live frames at maximum depth
+
+Checking dynamic_link correctness during a fresh factorial(4) run...
+
+  [PASS] each frame's dynamic_link matches the frame that actually called it
+  [PASS] the outermost frame's dynamic_link is None (nothing called it)
+
+Running the nested-function example...
+
+  [PASS] nested example: static_link points to the DEFINING scope (outer)
+  [PASS] nested example: dynamic_link points to the actual CALLER (relay)
+  [PASS] nested example: static_link and dynamic_link differ
+  [PASS] stack is empty after the nested example unwinds
+
+Testing CallStack.current()...
+
+  [PASS] current() returns the top frame without removing it
+  [PASS] current() didn't pop anything (stack still has 2 frames)
+
+ACTIVATION_RECORD_VERIFIED
+Exit status: 0
+
+> python test_parameters.py
+Testing swap(x, y) under all three binding modes (x=1, y=2 beforehand)...
+
+  [PASS] value mode: caller's x, y are UNCHANGED after the call (1, 2)
+  [PASS] reference mode: caller's x, y ARE swapped (2, 1)
+  [PASS] value-result mode: caller's x, y ARE swapped (2, 1), written back at return
+
+Testing the swap(x, x) aliasing case...
+
+  [PASS] reference mode: swap(x, x) leaves x correctly unchanged (5)
+  [PASS] value-result mode: swap(x, x) leaves x correctly unchanged (5)
+
+Testing asymmetric P(a, a) aliasing...
+
+  [PASS] reference P(a,a): shared slot ends at 12
+  [PASS] value-result P(a,a): left-to-right copy-back ends at 11
+
+Testing Cell identity and return-time visibility...
+
+  [PASS] value mode allocates a separate Cell
+  [PASS] value-mode assignment leaves caller at 10
+  [PASS] reference mode shares the caller Cell
+  [PASS] reference write is visible before return
+  [PASS] value-result starts with a private Cell
+  [PASS] value-result write is hidden before return
+  [PASS] value-result write appears at return
+
+Testing closures capture the DEFINING environment, not a value snapshot...
+
+  [PASS] all three closures return the CURRENT (final) value of i, not a snapshot
+
+Testing closures resolve free variables through defining_env, not caller_env...
+
+  [PASS] Closure.call resolves free variables via defining_env, ignoring caller_env entirely
+  [PASS] closure binds a call argument beside the captured environment
+  [PASS] a later closure call gets its own parameter value
+
+PARAMETER_BINDING_VERIFIED
+Exit status: 0
+
+> python test_dispatcher.py
+Building the VTable chain...
+
+Testing overrides and direct dispatch...
+
+  [PASS] Animal.speak() == '...'
+  [PASS] dispatch forwards receiver, arguments, and caller environment to Closure.call
+  [PASS] Animal.name() == 'Animal'
+  [PASS] Dog.speak() == 'Woof' (overridden)
+  [PASS] Puppy.name() == 'Puppy' (overridden)
+
+Testing inheritance fall-through (unoverridden methods)...
+
+  [PASS] Dog.name() falls through to Animal's implementation ('Animal')
+  [PASS] Puppy.speak() falls through to Dog's implementation ('Woof')
+
+Testing that unoverridden slots share the EXACT SAME callable (no duplication)...
+
+  [PASS] Dog's inherited 'name' slot IS Animal's 'name' closure (identity, not just equal)
+  [PASS] Puppy's inherited 'speak' slot IS Dog's 'speak' closure (identity)
+
+Testing dynamic dispatch: a Puppy held through any reference still resolves as a Puppy...
+
+  [PASS] dispatching on a Puppy instance resolves Puppy's OWN methods regardless of the holding variable
+
+Testing the polymorphism loop from Part A, Question 3...
+
+  [PASS] [Animal, Dog, Puppy] .name() loop == ['Animal', 'Animal', 'Puppy']
+
+Testing undefined method raises a clear error...
+
+  [PASS] error identifies both the class ('Animal') and the missing method ('fly')
+
+VTABLE_DISPATCH_VERIFIED
+Exit status: 0
+
+> python test_gc.py
+Replaying the Part A, Question 1 alias/reassignment trace...
+
+  [PASS] after 'let a = Dog();': live_count == 1
+  [PASS] after 'let b = a;': D1 alive, live_count still 1
+  [PASS] after 'let c = Dog();': live_count == 2
+  [PASS] after 'b = c;': D1 still alive (a still holds it), live_count == 2
+  [PASS] after 'a = null;': D1 is freed
+  [PASS] after 'a = null;': live_count == 1 (only D2 remains)
+
+Testing cascading decref on a chained structure...
+
+  [PASS] chain of 3 allocated: live_count == 3
+  [PASS] dropping the head reference cascades to free the whole chain (live_count == 0)
+  [PASS] tail is no longer alive after the cascade
+
+Replaying the Part A, Question 2 cyclic-structure case (expected to leak)...
+
+  [PASS] refcounting ALONE does not collect the cycle -- both nodes remain alive after both variables go out of scope
+  (this is the expected, documented failure of pure reference counting -- not a bug in your GCHeap)
+
+GC_HEAP_VERIFIED
+Exit status: 0
+
+> python test_channels.py
+Replaying the Part A, Question 1 bounded put/get trace...
+
+  [PASS] put(3) blocks while the capacity-2 buffer already holds 2 items
+  [PASS] first get() returns the OLDEST item (FIFO order: h1)
+  [PASS] put(3) unblocks and completes once a slot frees up
+  [PASS] remaining gets drain h2 then h3, in FIFO order
+  [PASS] bounded trace releases all references
+
+Testing close() semantics...
+
+  [PASS] get() on an empty, closed channel returns Channel.CLOSED instead of blocking
+  [PASS] get() still drains a value that was buffered before close()
+  [PASS] only after draining does get() return CLOSED
+  [PASS] close and drain leave no live handles
+  [PASS] a full channel blocks the second producer before close
+  [PASS] close wakes a blocked producer and rejects its put
+  [PASS] rejected put leaves the creator reference alive
+  [PASS] close preserves an already buffered value
+  [PASS] closed put path leaves no live handles
+
+Running producer/consumer stress test (300 values, 5 consumers, capacity-1 channel)...
+
+  [PASS] every one of 300 values delivered exactly once
+  [PASS] no handle was delivered twice
+  [PASS] GCHeap is fully drained after the run (no leaked references, nothing left buffered)
+  [PASS] driver terminated cleanly without deadlock (took 0.03s)
+
+CHANNEL_SYNC_VERIFIED
+Exit status: 0
+
+> python test_extended_parser.py
+[PASS] AST structure for +=
+[PASS] AST structure for -=
+[PASS] AST structure for *=
+[PASS] AST structure for /=
+[PASS] Compound assignment expression precedence
+[PASS] Rejected invalid syntax: x += ;
+[PASS] Rejected invalid syntax: x *= 5
+[PASS] Rejected invalid syntax: let x += 5;
+[PASS] Evaluation: let x = 10; x += 5; Result: 15
+[PASS] Evaluation: let x = 10; x -= 5; Result: 5
+[PASS] Evaluation: let x = 10; x *= 5; Result: 50
+[PASS] Evaluation: let x = 10; x /= 5; Result: 2.0
+[PASS] Evaluation: let x = 10; x += 2 * 3; Result: 16
+
+All extension tests passed.
+Exit status: 0
+
+> python test_negative_cases.py
+[PASS] Invalid token
+       Stage: Lexer
+       Error: Unexpected char '@' at line 1.
+[PASS] Malformed grammar
+       Stage: Parser
+       Error: Line 1: expected NUMBER, IDENT, or LPARENfound SEMI (';').
+[PASS] Undeclared variable
+       Stage: Symbol table
+       Error: Use of undeclared variable 'y' (line 1).
+[PASS] Duplicate declaration
+       Stage: Symbol table
+       Error: Duplicate declaration of 'x' (line 1; originally declared line 1).
+[PASS] Wrong-arity function call
+       Stage: Parameters
+       Error: Expected 1 arguments, received 2
+[PASS] Undefined method
+       Stage: Dispatcher
+       Error: Animal has no method 'fly'
+[PASS] Missing compound assignment expression
+       Stage: Parser
+       Error: Line 1: expected NUMBER, IDENT, or LPARENfound SEMI (';').
+[PASS] Missing compound assignment semicolon
+       Stage: Parser
+       Error: Line 1: expected SEMI, found EOF ('').
+[PASS] Undeclared compound assignment variable
+       Stage: Symbol table
+       Error: Use of undeclared variable 'x' (line 1).
+[PASS] Division by zero
+       Stage: Evaluator
+       Error: division by zero
+[PASS] Compound assignment division by zero
+       Stage: Evaluator
+       Error: division by zero
+
+All negative tests passed.
+Exit status: 0
+
+> python run_event.py examples/event.txt
+attendees = 15
+Exit status: 0
+
+> python run_event.py examples/event_five.txt
+attendees = 23
+Exit status: 0
+
+> python run_event.py examples/compound_assignment.txt
+attendees = 24.0
+Exit status: 0
+
+> python run_event.py examples/bad_token.txt
+Lexer error: Unexpected char '@' at line 1.
+Exit status: 1
+
+> python run_event.py examples/bad_syntax.txt
+Parser error: Line 1: expected NUMBER, IDENT, or LPARENfound SEMI (';').
+Exit status: 1
+
+> python run_event.py examples/bad_name.txt
+Semantic error: Use of undeclared variable 'group' (line 2).
+Exit status: 1
+
+> python run_event.py examples/zero_divide.txt
+Runtime error: division by zero
+Exit status: 1
+
+> python benchmark.py
+USILang Performance Measurements
+Python version: 3.13.15
+
+--- Language Performance ---
+Statements: 10001
+Tokens: 60006
+Lexer time: 0.115634 seconds
+Parser time: 0.030536 seconds
+Name checking time: 0.006724 seconds
+Evaluation time: 0.015263 seconds
+Final result: 60000
+Largest language bottleneck: Lexer
+
+--- Heap Performance ---
+Objects allocated: 10000
+Peak live objects: 10000
+Live objects after release: 0
+Live objects remaining in cycle: 2
+
+--- Channel Performance ---
+Channel capacity: 100
+Messages sent: 10000
+Messages received: 10000
+Elapsed time: 0.026205 seconds
+Throughput: 381602.19 messages/second
+Remaining heap objects: 0
+
+All performance measurements completed.
+Exit status: 0
